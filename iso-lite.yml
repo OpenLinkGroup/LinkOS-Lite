@@ -1,0 +1,15 @@
+name: Buduj LinkOS Lite
+on: [push, workflow_dispatch]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build-lite.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LinkOS-Lite-iso
+          path: LinkOS.iso
